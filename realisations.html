@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Réalisations | Atelier Josselin Beaumier</title>
+    <meta name="description" content="Découvrez nos vérandas sur mesure réalisées à Bordeaux et en France. Projets victoriens, contemporains et modernes.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brass: {
+                            50: '#faf8f3',
+                            100: '#f0ebe0',
+                            200: '#e0d4c0',
+                            300: '#cbb89a',
+                            400: '#b89b75',
+                            500: '#a68058',
+                            600: '#8b6648',
+                            700: '#70503b',
+                            800: '#5c4235',
+                            900: '#4d372e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .nav-transparent {
+            background-color: transparent;
+        }
+        
+        .image-hover {
+            overflow: hidden;
+        }
+        
+        .image-hover img {
+            transition: transform 0.6s ease;
+        }
+        
+        .image-hover:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Slideshow styles */
+        .slideshow-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            animation: fadeEffect 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeEffect {
+            from {opacity: 0.4}
+            to {opacity: 1}
+        }
+        
+        .thumbnail {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        
+        .thumbnail:hover, .thumbnail.active {
+            opacity: 1;
+        }
+        
+        .filter-btn.active {
+            background-color: #8b6648;
+            color: white;
+            border-color: #8b6648;
+        }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 bg-stone-50 antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-scrolled bg-white/95 backdrop-blur-md shadow-sm top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl tracking-wider text-stone-900 transition-colors duration-300" id="nav-logo">
+                        Atelier <span class="italic text-brass-600">Josselin Beaumier</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#atelier" class="text-stone-700 hover:text-brass-600 transition-colors duration-300 text-sm tracking-wide uppercase font-medium">L'Atelier</a>
+                    <a href="realisations.html" class="text-brass-600 font-semibold transition-colors duration-300 text-sm tracking-wide uppercase font-medium">Réalisations</a>
+                    <a href="savoir-faire.html" class="text-stone-700 hover:text-brass-600 transition-colors duration-300 text-sm tracking-wide uppercase font-medium">Savoir-faire</a>
+                    <a href="index.html#contact" class="bg-brass-600 text-white px-6 py-2 rounded-sm hover:bg-brass-700 transition-all duration-300 text-sm tracking-wide uppercase font-medium">
+                        Prendre rendez-vous
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-stone-900 hover:text-brass-600 focus:outline-none" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-lg border-t border-stone-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#atelier" class="block px-3 py-3 text-stone-800 hover:text-brass-600 hover:bg-stone-100 rounded-md font-medium">L'Atelier</a>
+                <a href="realisations.html" class="block px-3 py-3 text-brass-600 bg-brass-50 rounded-md font-semibold">Réalisations</a>
+                <a href="savoir-faire.html" class="block px-3 py-3 text-stone-800 hover:text-brass-600 hover:bg-stone-100 rounded-md font-medium">Savoir-faire</a>
+                <a href="index.html#contact" class="block px-3 py-3 text-brass-600 font-semibold hover:bg-stone-100 rounded-md">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-stone-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="http://static.photos/architecture/1920x600/42" alt="Background" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-900/80 to-stone-900/90"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto fade-up">
+                <p class="text-brass-400 text-sm tracking-[0.3em] uppercase mb-4 font-medium">Portfolio</p>
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight text-shadow">
+                    Nos <span class="italic text-brass-300">Réalisations</span>
+                </h1>
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                    Chaque projet raconte une histoire unique. Découvrez nos créations récentes, 
+                    du style victorien au design contemporain.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-white border-b border-stone-200 sticky top-20 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4 fade-up">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-brass-600 hover:text-brass-600 transition-all duration-300 text-sm font-medium" data-filter="all">
+                    Tous les projets
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-brass-600 hover:text-brass-600 transition-all duration-300 text-sm font-medium" data-filter="victorien">
+                    Style Victorien
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-brass-600 hover:text-brass-600 transition-all duration-300 text-sm font-medium" data-filter="contemporain">
+                    Contemporain
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-brass-600 hover:text-brass-600 transition-all duration-300 text-sm font-medium" data-filter="toit-plat">
+                    Toit Plat
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-16 md:py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Villa Haussmannienne -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="victorien" onclick="openProjectModal(0)">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/indoor/800x600/55" alt="Villa Haussmannienne" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-brass-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Style Victorien</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Villa Haussmannienne</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Paris XVIe • 2023</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Restauration et extension d'une véranda XIXe siècle avec vitraux d'époque conservés et nouveaux profilés en fonte patinée.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2: Maison de Campagne -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="victorien" onclick="openProjectModal(1)" style="transition-delay: 100ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/architecture/800x600/66" alt="Maison de Campagne" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-brass-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Style Victorien</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Maison de Campagne</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Val de Loire • 2023</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Véranda victorienne de 45m² avec toiture à pans coupés et ouvertures panoramiques sur les jardins à la française.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3: Écuries Rénovées -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="contemporain" onclick="openProjectModal(2)" style="transition-delay: 200ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/nature/800x600/77" alt="Écuries Rénovées" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-stone-800 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Contemporain</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Écuries Rénovées</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Normandie • 2024</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Transformation d'écuries en espace de vie avec structure acier noir mat et baies vitrées Coulissant XXL.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 4: Bureau d'Architectes -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="toit-plat" onclick="openProjectModal(3)">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/workspace/800x600/88" alt="Bureau d'Architectes" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-stone-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Toit Plat</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Bureaux d'Architectes</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Lyon • 2023</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Extension de bureaux avec toiture végétalisée intégrée et structure légère en aluminium laqué anthracite.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 5: Villa Art Déco -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="victorien" onclick="openProjectModal(4)" style="transition-delay: 100ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/indoor/800x600/99" alt="Villa Art Déco" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-brass-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Style Victorien</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Villa Art Déco</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Biarritz • 2024</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Véranda orangerie avec toiture en verre structuré et murs en pierre de taille apparente, esprit années 30 revisité.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 6: Bastide Provençale -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="toit-plat" onclick="openProjectModal(5)" style="transition-delay: 200ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/estate/800x600/11" alt="Bastide Provençale" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-stone-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Toit Plat</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Bastide Provençale</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Aix-en-Provence • 2023</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Extension moderne avec toit plat et puits de lumière central. Fusion réussie entre architecture ancienne et contemporaine.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 7: Loft Industriel -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="contemporain" onclick="openProjectModal(6)">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/indoor/800x600/12" alt="Loft Industriel" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-stone-800 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Contemporain</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Loft Industriel</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Bordeaux • 2024</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Surélévation d'un loft avec structure métallique apparente, verrière intérieure et ponts thermiques cassés.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 8: Manoir Anglais -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="victorien" onclick="openProjectModal(7)" style="transition-delay: 100ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/estate/800x600/14" alt="Manoir Anglais" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-brass-600 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Style Victorien</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Manoir Anglais</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Brittany • 2023</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Conservatory victorienne de 60m² avec dôme central et colonnes torsadées en fonte d'acier patiné vert-de-gris.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 9: Maison Contemporaine -->
+                <div class="project-card group bg-white rounded-sm overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 fade-up" data-category="contemporain" onclick="openProjectModal(8)" style="transition-delay: 200ms;">
+                    <div class="image-hover h-80 relative">
+                        <img src="http://static.photos/minimal/800x600/18" alt="Maison Contemporaine" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-3 py-1 bg-stone-800 text-white text-xs uppercase tracking-wider rounded-sm mb-2">Contemporain</span>
+                            <p class="text-white font-medium">Voir le projet</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-stone-900 mb-2">Maison Contemporaine</h3>
+                        <p class="text-stone-500 text-sm uppercase tracking-wider mb-3">Arcachon • 2024</p>
+                        <p class="text-stone-600 font-light line-clamp-2">
+                            Cube de verre et d'acier Corten avec ouvertures motorisées et stores en toile technique intégrés.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-stone-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="http://static.photos/architecture/1920x800/20" alt="Background" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-stone-900 via-stone-900/95 to-stone-900/80"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-up">
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Votre projet mérite l'excellence</h2>
+            <p class="text-stone-300 text-lg mb-10 font-light">
+                Chaque véranda est unique, comme chaque client. Discutons de votre vision et donnons-lui vie.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-brass-600 text-white px-8 py-4 rounded-sm hover:bg-brass-700 transition-all duration-300 text-sm tracking-widest uppercase font-medium shadow-lg">
+                    Demander un devis
+                </a>
+                <a href="index.html#atelier" class="border border-white text-white px-8 py-4 rounded-sm hover:bg-white hover:text-stone-900 transition-all duration-300 text-sm tracking-widest uppercase font-medium">
+                    Découvrir l'atelier
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-16 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="font-serif text-2xl tracking-wider text-white mb-4 block hover:text-brass-400 transition-colors">
+                        Atelier <span class="italic text-brass-400">Josselin Beaumier</span>
+                    </a>
+                    <p class="text-stone-500 font-light leading-relaxed max-w-md">
+                        Artisans vérandalistes depuis 1987. Création sur mesure d'espaces de vie lumineux, 
+                        où l'acier rencontre le verre dans une danse architecturale intemporelle.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium uppercase tracking-wider text-sm mb-4">Navigation</h4>
+                    <ul class="space-y-2 font-light">
+                        <li><a href="index.html#atelier" class="hover:text-brass-400 transition-colors">L'Atelier</a></li>
+                        <li><a href="realisations.html" class="hover:text-brass-400 transition-colors text-brass-400">Réalisations</a></li>
+                        <li><a href="index.html#savoir-faire" class="hover:text-brass-400 transition-colors">Savoir-faire</a></li>
+                        <li><a href="index.html#contact" class="hover:text-brass-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2 font-light">
+                        <li>45 Rue des Artisans</li>
+                        <li>33000 Bordeaux</li>
+                        <li class="pt-2">+33 (0)5 56 00 00 00</li>
+                        <li>contact@atelier-beaumier.fr</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-stone-900 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">© 2024 Atelier Josselin Beaumier. Tous droits réservés.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-brass-400 transition-colors">Mentions légales</a>
+                    <a href="#" class="hover:text-brass-400 transition-colors">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal with Slideshow -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-white">
+        <!-- Modal Header -->
+        <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 px-4 py-4 flex justify-between items-center">
+            <div>
+                <h2 id="modal-title" class="font-serif text-2xl text-stone-900">Titre du projet</h2>
+                <p id="modal-location" class="text-stone-500 text-sm uppercase tracking-wider">Localisation</p>
+            </div>
+            <button onclick="closeProjectModal()" class="p-2 hover:bg-stone-100 rounded-full transition-colors" aria-label="Fermer">
+                <i data-lucide="x" class="w-6 h-6 text-stone-700"></i>
+            </button>
+        </div>
+
+        <!-- Modal Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column: Slideshow -->
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Main Image -->
+                    <div class="slideshow-container relative aspect-[4/3] bg-stone-100 rounded-sm overflow-hidden">
+                        <div id="slides-container">
+                            <!-- Slides injected by JS -->
+                        </div>
+                        
+                        <!-- Navigation Arrows -->
+                        <button onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 z-10">
+                            <i data-lucide="chevron-left" class="w-6 h-6 text-stone-800"></i>
+                        </button>
+                        <button onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 z-10">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-stone-800"></i>
+                        </button>
+                        
+                        <!-- Image Counter -->
+                        <div class="absolute bottom-4 right-4 bg-black/60 text-white px-3 py-1 rounded-full text-sm font-medium z-10">
+                            <span id="current-slide">1</span> / <span id="total-slides">5</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnails -->
+                    <div id="thumbnails-container" class="flex gap-2 overflow-x-auto pb-2">
+                        <!-- Thumbnails injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Project Details -->
+                <div class="space-y-6">
+                    <div>
+                        <span id="modal-category" class="inline-block px-3 py-1 bg-brass-100 text-brass-700 text-xs uppercase tracking-wider rounded-sm font-medium mb-4">
+                            Catégorie
+                        </span>
+                        <h3 class="font-serif text-3xl text-stone-900 mb-4">À propos du projet</h3>
+                        <p id="modal-description" class="text-stone-600 font-light leading-relaxed mb-6">
+                            Description du projet...
+                        </p>
+                    </div>
+
+                    <!-- Specs Grid -->
+                    <div class="grid grid-cols-2 gap-4 py-6 border-y border-stone-200">
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider mb-1">Surface</p>
+                            <p id="modal-surface" class="font-serif text-xl text-stone-900">45 m²</p>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider mb-1">Durée</p>
+                            <p id="modal-duration" class="font-serif text-xl text-stone-900">12 semaines</p>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider mb-1">Année</p>
+                            <p id="modal-year" class="font-serif text-xl text-stone-900">2023</p>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider mb-1">Style</p>
+                            <p id="modal-style" class="font-serif text-xl text-stone-900">Victorien</p>
+                        </div>
+                    </div>
+
+                    <!-- Materials -->
+                    <div>
+                        <h4 class="font-medium text-stone-900 mb-3">Matériaux utilisés</h4>
+                        <ul id="modal-materials" class="space-y-2 text-stone-600 font-light">
+                            <!-- Materials injected by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Testimonial if available -->
+                    <div id="modal-testimonial" class="bg-stone-50 p-6 rounded-sm border-l-4 border-brass-600 hidden">
+                        <i data-lucide="quote" class="w-8 h-8 text-brass-400 mb-3"></i>
+                        <p id="modal-client-quote" class="text-stone-700 italic mb-4 font-light"></p>
+                        <p id="modal-client-name" class="font-medium text-stone-900 text-sm"></p>
+                    </div>
+
+                    <!-- CTA -->
+                    <a href="index.html#contact" class="block w-full bg-brass-600 text-white text-center px-6 py-4 rounded-sm hover:bg-brass-700 transition-all duration-300 text-sm tracking-widest uppercase font-medium shadow-lg">
+                        Inspiré par ce projet ?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Projects Data with multiple images per project
+        const projects = [
+            {
+                id: 0,
+                title: "Villa Haussmannienne",
+                location: "Paris XVIe",
+                category: "victorien",
+                categoryLabel: "Style Victorien",
+                year: "2023",
+                surface: "28 m²",
+                duration: "14 semaines",
+                style: "Restauration XIXe",
+                description: "Restauration complète d'une véranda datant de 1880 attenante à un hôtel particulier haussmannien. Nous avons conservé les vitraux d'origine du atelier Champigneulle, restauré la ferronnerie existante et remplacé les vitrages simples par du double vitrage à gaz argon tout en conservant l'esthétique d'époque. Les profilés en fonte ont été décapés et repatinés selon les techniques traditionnelles.",
+                materials: [
+                    "Fonte d'acier patinée vert-de-gris",
+                    "Vitraux d'origine restaurés (1880)",
+                    "Double vitrage 4/16/4 à gaz argon",
+                    "Huisseries en chêne massif",
+                    "Toiture en zinc naturel"
+                ],
+                testimonial: {
+                    quote: "Un travail d'orfèvre sur notre véranda historique. L'équipe a su préserver l'âme du lieu tout en apportant le confort thermique moderne.",
+                    author: "Marie & Laurent D."
+                },
+                images: [
+                    "http://static.photos/indoor/1200x900/55",
+                    "http://static.photos/architecture/1200x900/56",
+                    "http://static.photos/indoor/1200x900/57",
+                    "http://static.photos/workspace/1200x900/58",
+                    "http://static.photos/estate/1200x900/59"
+                ]
+            },
+            {
+                id: 1,
+                title: "Maison de Campagne",
+                location: "Val de Loire",
+                category: "victorien",
+                categoryLabel: "Style Victorien",
+                year: "2023",
+                surface: "45 m²",
+                duration: "16 semaines",
+                style: "Victorien",
+                description: "Création d'une véranda orangerie de 45m² en extension d'une demeure tourangelle du XIXe siècle. La structure en acier avec toiture à pans coupés s'harmonise parfaitement avec l'architecture existante. Les ouvertures panoramiques offrent une vue imprenable sur les jardins à la française et la piscine.",
+                materials: [
+                    "Acier COR-TEN® patiné",
+                    "Verre feuilleté clair",
+                    "Basile en pierre de Bourgogne",
+                    "Charpente métallique laquée",
+                    "Gouttières en zinc"
+                ],
+                testimonial: null,
+                images: [
+                    "http://static.photos/architecture/1200x900/66",
+                    "http://static.photos/nature/1200x900/67",
+                    "http://static.photos/indoor/1200x900/68",
+                    "http://static.photos/estate/1200x900/69"
+                ]
+            },
+            {
+                id: 2,
+                title: "Écuries Rénovées",
+                location: "Normandie",
+                category: "contemporain",
+                categoryLabel: "Contemporain",
+                year: "2024",
+                surface: "62 m²",
+                duration: "18 semaines",
+                style: "Industriel contemporain",
+                description: "Transformation spectaculaire d'écuries normandes du début du XXe siècle en espace de vie contemporain. La structure en acier noir mat avec des baies vitrées Coulissant XXL de 6m de long permet une ouverture totale sur le paysage rural. Les poteaux métalliques existants ont été intégrés dans la nouvelle structure comme éléments de décoration.",
+                materials: [
+                    "Acier noir mat thermolaqué",
+                    "Baies coulissantes XXL (6m)",
+                    "Verre opaque sablé pour les parties privées",
+                    "Dalle béton ciré intérieur",
+                    "Isolation thermique renforcée (RT2012)"
+                ],
+                testimonial: {
+                    quote: "Nos écuries sont méconnaissables. Un espace de vie moderne qui respecte l'histoire du lieu. La luminosité est exceptionnelle.",
+                    author: "Famille Lefèvre"
+                },
+                images: [
+                    "http://static.photos/nature/1200x900/77",
+                    "http://static.photos/workspace/1200x900/78",
+                    "http://static.photos/indoor/1200x900/79",
+                    "http://static.photos/architecture/1200x900/80",
+                    "http://static.photos/minimal/1200x900/81",
+                    "http://static.photos/estate/1200x900/82"
+                ]
+            },
+            {
+                id: 3,
+                title: "Bureaux d'Architectes",
+                location: "Lyon",
+                category: "toit-plat",
+                categoryLabel: "Toit Plat",
+                year: "2023",
+                surface: "35 m²",
+                duration: "10 semaines",
+                style: "Moderne",
+                description: "Extension des bureaux d'un cabinet d'architecture lyonnais avec une véranda à toit plat végétalisé. La structure légère en aluminium laqué anthracite supporte une toiture extensive avec sédums et lavandes. Les parois vitrées filent au sol pour maximiser la lumière naturelle dans les open-spaces.",
+                materials: [
+                    "Aluminium laqué anthracite RAL 7016",
+                    "Toiture végétalisée extensive",
+                    "Double vitrage à isolation renforcée",
+                    "Stores en toile technique motorisés",
+                    "Étanchéité EPDM"
+                ],
+                testimonial: null,
+                images: [
+                    "http://static.photos/workspace/1200x900/88",
+                    "http://static.photos/architecture/1200x900/89",
+                    "http://static.photos/indoor/1200x900/90",
+                    "http://static.photos/minimal/1200x900/91"
+                ]
+            },
+            {
+                id: 4,
+                title: "Villa Art Déco",
+                location: "Biarritz",
+                category: "victorien",
+                categoryLabel: "Style Victorien",
+                year: "2024",
+                surface: "38 m²",
+                duration: "12 semaines",
+                style: "Art Déco / Orangerie",
+                description: "Construction d'une orangerie dans l'esprit des années 1930 pour une villa Art Déco côtière. Les murs en pierre de taille apparente supportent une structure mixte acier-bois avec toiture en verre structuré. Les lignes épurées et géométriques respectent l'esthétique de l'époque tout en intégrant une ouverture motorisée pour l'aération naturelle.",
+                materials: [
+                    "Acier noir et chêne massif",
+                    "Verre structuré armé",
+                    "Pierre de taille locale",
+                    "Menuiserie bois avec croisillons",
+                    "Sol en carreaux de ciment vintage"
+                ],
+                testimonial: {
+                    quote: "Une orangerie qui semble avoir toujours existé. L'intégration avec notre villa Art Déco est parfaite, c'est un succès total.",
+                    author: "Sophie M."
+                },
+                images: [
+                    "http://static.photos/indoor/1200x900/99",
+                    "http://static.photos/estate/1200x900/100",
+                    "http://static.photos/architecture/1200x900/101",
+                    "http://static.photos/indoor/1200x900/102"
+                ]
+            },
+            {
+                id: 5,
+                title: "Bastide Provençale",
+                location: "Aix-en-Provence",
+                category: "toit-plat",
+                categoryLabel: "Toit Plat",
+                year: "2023",
+                surface: "55 m²",
+                duration: "14 semaines",
+                style: "Contemporain méditerranéen",
+                description: "Extension moderne d'une bastide du XVIIIe siècle avec une véranda à toit plat et puits de lumière central. La structure minimaliste en acier blanc s'oppose délibérément à la pierre ancienne créant un dialogue architectural saisissant. Le toit plat abrite un système de stores vénitiens intérieurs pour le contrôle solaire.",
+                materials: [
+                    "Acier laqué blanc RAL 9010",
+                    "Toiture plate étanchéité PVC",
+                    "Puits de lumière fixe et ouvrant",
+                    "Carrelage grès cérame grand format",
+                    "Climatisation gainée invisible"
+                ],
+                testimonial: null,
+                images: [
+                    "http://static.photos/estate/1200x900/11",
+                    "http://static.photos/nature/1200x900/12",
+                    "http://static.photos/architecture/1200x900/13",
+                    "http://static.photos/minimal/1200x900/14"
+                ]
+            },
+            {
+                id: 6,
+                title: "Loft Industriel",
+                location: "Bordeaux",
+                category: "contemporain",
+                categoryLabel: "Contemporain",
+                year: "2024",
+                surface: "42 m²",
+                duration: "11 semaines",
+                style: "Industriel urbain",
+                description: "Surélévation d'un loft industriel dans l'ancien quartier des Chartrons. La structure métallique apparente en IPN laqué noir mat supporte une verrière intérieure créant une mezzanine vitrée. Les ponts thermiques sont traités avec des techniques avancées pour garantir l'étanchéité et l'isolation malgré l'esthétique brute.",
+                materials: [
+                    "IPN et UPN acier laqué noir",
+                    "Verre feuilleté sécurité",
+                    "Garde-corps câbles inox",
+                    "Isolation polyuréthane projeté",
+                    "Parquet chêne massif sur lambourdes"
+                ],
+                testimonial: {
+                    quote: "Notre loft a doublé de surface avec cette verrière. L'effet industriel est saisissant, c'est exactement ce qu'on imaginait.",
+                    author: "Thomas & Julie B."
+                },
+                images: [
+                    "http://static.photos/indoor/1200x900/12",
+                    "http://static.photos/workspace/1200x900/13",
+                    "http://static.photos/minimal/1200x900/14",
+                    "http://static.photos/architecture/1200x900/15",
+                    "http://static.photos/indoor/1200x900/16"
+                ]
+            },
+            {
+                id: 7,
+                title: "Manoir Anglais",
+                location: "Brittany",
+                category: "victorien",
+                categoryLabel: "Style Victorien",
+                year: "2023",
+                surface: "60 m²",
+                duration: "20 semaines",
+                style: "Conservatory victorienne",
+                description: "Construction d'une conservatory victorienne de 60m² avec dôme central imposant. Les colonnes torsadées en fonte d'acier patiné vert-de-gris soutiennent une toiture complexe avec lanterneau central. Les ouvertures sont équipées de ventilateurs automatiques pour la régulation thermique, dissimulés dans la frise ornementale.",
+                materials: [
+                    "Fonte d'acier patiné vert-de-gris",
+                    "Dôme en verre feuilleté courbe",
+                    "Colonnes torsadées moulées",
+                    "Frises ornementales en zinc",
+                    "Chauffage au sol électrique"
+                ],
+                testimonial: null,
+                images: [
+                    "http://static.photos/estate/1200x900/14",
+                    "http://static.photos/architecture/1200x900/15",
+                    "http://static.photos/indoor/1200x900/16",
+                    "http://static.photos/nature/1200x900/17",
+                    "http://static.photos/estate/1200x900/18"
+                ]
+            },
+            {
+                id: 8,
+                title: "Maison Contemporaine",
+                location: "Arcachon",
+                category: "contemporain",
+                categoryLabel: "Contemporain",
+                year: "2024",
+                surface: "48 m²",
+                duration: "13 semaines",
+                style: "Cube moderne",
+                description: "Cube de verre et d'acier Corten s'ajoutant à une villa contemporaine du bassin d'Arcachon. Les ouvertures sont motorisées et synchronisées avec la domotique de la maison. Les stores en toile technique sont intégrés dans la structure (caisson dissimulé) pour une esthétique parfaite. Résistance renforcée aux intempéries maritimes.",
+                materials: [
+                    "Acier Corten® patiné naturellement",
+                    "Ouvertures motorisées Somfy",
+                    "Toile technique Serge Ferrari",
+                    "Verre anti-salissures traité",
+                    "Structure anodisée pour résistance sel marin"
+                ],
+                testimonial: {
+                    quote: "Le Corten rouille magnifiquement et se fond dans le paysage du bassin. La technologie invisible fait toute la différence.",
+                    author: "Marc D."
+                },
+                images: [
+                    "http://static.photos/minimal/1200x900/18",
+                    "http://static.photos/architecture/1200x900/19",
+                    "http://static.photos/indoor/1200x900/20",
+                    "http://static.photos/nature/1200x900/21"
+                ]
+            }
+        ];
+
+        // State for current slideshow
+        let currentProject = null;
+        let currentSlideIndex = 0;
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                // Filter projects
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Modal Functions
+        function openProjectModal(projectId) {
+            currentProject = projects.find(p => p.id === projectId);
+            if (!currentProject) return;
+            
+            currentSlideIndex = 0;
+            
+            // Populate modal content
+            document.getElementById('modal-title').textContent = currentProject.title;
+            document.getElementById('modal-location').textContent = currentProject.location + ' • ' + currentProject.year;
+            document.getElementById('modal-category').textContent = currentProject.categoryLabel;
+            document.getElementById('modal-description').textContent = currentProject.description;
+            document.getElementById('modal-surface').textContent = currentProject.surface;
+            document.getElementById('modal-duration').textContent = currentProject.duration;
+            document.getElementById('modal-year').textContent = currentProject.year;
+            document.getElementById('modal-style').textContent = currentProject.style;
+            
+            // Materials list
+            const materialsList = document.getElementById('modal-materials');
+            materialsList.innerHTML = currentProject.materials.map(m => 
+                `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brass-600 mt-1 flex-shrink-0"></i><span>${m}</span></li>`
+            ).join('');
+            
+            // Testimonial
+            const testimonialDiv = document.getElementById('modal-testimonial');
+            if (currentProject.testimonial) {
+                testimonialDiv.classList.remove('hidden');
+                document.getElementById('modal-client-quote').textContent = `"${currentProject.testimonial.quote}"`;
+                document.getElementById('modal-client-name').textContent = `— ${currentProject.testimonial.author}`;
+            } else {
+                testimonialDiv.classList.add('hidden');
+            }
+            
+            // Setup slideshow
+            setupSlideshow();
+            
+            // Show modal
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Re-initialize icons for dynamic content
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setupSlideshow() {
+            const slidesContainer = document.getElementById('slides-container');
+            const thumbnailsContainer = document.getElementById('thumbnails-container');
+            const totalSlides = currentProject.images.length;
+            
+            document.getElementById('total-slides').textContent = totalSlides;
+            
+            // Generate slides
+            slidesContainer.innerHTML = currentProject.images.map((img, index) => `
+                <div class="slide ${index === 0 ? 'active' : ''} w-full h-full">
+                    <img src="${img}" alt="${currentProject.title} - Photo ${index + 1}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+            
+            // Generate thumbnails
+            thumbnailsContainer.innerHTML = currentProject.images.map((img, index) => `
+                <div class="thumbnail ${index === 0 ? 'active' : ''} flex-shrink-0 w-20 h-20 rounded-sm overflow-hidden border-2 ${index === 0 ? 'border-brass-600' : 'border-transparent'} hover:border-brass-400 transition-all" onclick="goToSlide(${index})">
+                    <img src="${img}" alt="Miniature ${index + 1}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+            
+            updateSlideCounter();
+        }
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const totalSlides = slides.length;
+            
+            slides[currentSlideIndex].classList.remove('active');
+            thumbnails[currentSlideIndex].classList.remove('active');
+            thumbnails[currentSlideIndex].classList.remove('border-brass-600');
+            thumbnails[currentSlideIndex].classList.add('border-transparent');
+            
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = totalSlides - 1;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = 0;
+            
+            slides[currentSlideIndex].classList.add('active');
+            thumbnails[currentSlideIndex].classList.add('active');
+            thumbnails[currentSlideIndex].classList.remove('border-transparent');
+            thumbnails[currentSlideIndex].classList.add('border-brass-600');
+            
+            updateSlideCounter();
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            slides[currentSlideIndex].classList.remove('active');
+            thumbnails[currentSlideIndex].classList.remove('active');
+            thumbnails[currentSlideIndex].classList.remove('border-brass-600');
+            thumbnails[currentSlideIndex].classList.add('border-transparent');
+            
+            currentSlideIndex = index;
+            
+            slides[currentSlideIndex].classList.add('active');
+            thumbnails[currentSlideIndex].classList.add('active');
+            thumbnails[currentSlideIndex].classList.remove('border-transparent');
+            thumbnails[currentSlideIndex].classList.add('border-brass-600');
+            
+            updateSlideCounter();
+        }
+
+        function updateSlideCounter() {
+            document.getElementById('current-slide').textContent = currentSlideIndex + 1;
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProjectModal();
+            if (e.key === 'ArrowLeft' && !document.getElementById('project-modal').classList.contains('hidden')) changeSlide(-1);
+            if (e.key === 'ArrowRight' && !document.getElementById('project-modal').classList.contains('hidden')) changeSlide(1);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

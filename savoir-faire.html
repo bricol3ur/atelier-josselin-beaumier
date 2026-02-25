@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savoir-faire et Artisanat | Atelier Josselin Beaumier</title>
+    <meta name="description" content="Découvrez notre expertise en tonnellerie, menuiserie de luxe et rénovation patrimoniale. L'excellence artisanale depuis 1987.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brass: {
+                            50: '#faf8f3',
+                            100: '#f0ebe0',
+                            200: '#e0d4c0',
+                            300: '#cbb89a',
+                            400: '#b89b75',
+                            500: '#a68058',
+                            600: '#8b6648',
+                            700: '#70503b',
+                            800: '#5c4235',
+                            900: '#4d372e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .image-hover {
+            overflow: hidden;
+        }
+        
+        .image-hover img {
+            transition: transform 0.6s ease;
+        }
+        
+        .image-hover:hover img {
+            transform: scale(1.05);
+        }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .craft-card {
+            transition: all 0.4s ease;
+        }
+        
+        .craft-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #d6d3d1, #8b6648, #d6d3d1);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 bg-stone-50 antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-scrolled bg-white/95 backdrop-blur-md shadow-sm top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="font-serif text-2xl tracking-wider text-stone-900 transition-colors duration-300" id="nav-logo">
+                        Atelier <span class="italic text-brass-600">Josselin Beaumier</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#atelier" class="text-stone-700 hover:text-brass-600 transition-colors duration-300 text-sm tracking-wide uppercase font-medium">L'Atelier</a>
+                    <a href="realisations.html" class="text-stone-700 hover:text-brass-600 transition-colors duration-300 text-sm tracking-wide uppercase font-medium">Réalisations</a>
+                    <a href="savoir-faire.html" class="text-brass-600 font-semibold transition-colors duration-300 text-sm tracking-wide uppercase font-medium">Savoir-faire</a>
+                    <a href="index.html#contact" class="bg-brass-600 text-white px-6 py-2 rounded-sm hover:bg-brass-700 transition-all duration-300 text-sm tracking-wide uppercase font-medium">
+                        Prendre rendez-vous
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-stone-900 hover:text-brass-600 focus:outline-none" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-lg border-t border-stone-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#atelier" class="block px-3 py-3 text-stone-800 hover:text-brass-600 hover:bg-stone-100 rounded-md font-medium">L'Atelier</a>
+                <a href="realisations.html" class="block px-3 py-3 text-stone-800 hover:text-brass-600 hover:bg-stone-100 rounded-md font-medium">Réalisations</a>
+                <a href="savoir-faire.html" class="block px-3 py-3 text-brass-600 bg-brass-50 rounded-md font-semibold">Savoir-faire</a>
+                <a href="index.html#contact" class="block px-3 py-3 text-brass-600 font-semibold hover:bg-stone-100 rounded-md">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-stone-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-40">
+            <img src="http://static.photos/workshop/1920x800/25" alt="Atelier de menuiserie" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-900/90 via-stone-900/70 to-stone-900/95"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl fade-up">
+                <p class="text-brass-400 text-sm tracking-[0.3em] uppercase mb-4 font-medium">Excellence Artisanale</p>
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-tight text-shadow">
+                    L'Art du <span class="italic text-brass-300">Toucher de Main</span>
+                </h1>
+                <p class="text-stone-300 text-xl md:text-2xl font-light leading-relaxed mb-10 max-w-3xl">
+                    De la tonnellerie traditionnelle à la menuiserie d'exception, 
+                    nous façonnons le bois, l'acier et le verre avec la même exigence 
+                    depuis plus de trois décennies.
+                </p>
+                <div class="flex flex-wrap gap-8 text-stone-400">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="award" class="w-6 h-6 text-brass-500"></i>
+                        <span class="text-sm uppercase tracking-wider">Maître Artisan</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="hammer" class="w-6 h-6 text-brass-500"></i>
+                        <span class="text-sm uppercase tracking-wider">Tonnellerie & Menuiserie</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="gem" class="w-6 h-6 text-brass-500"></i>
+                        <span class="text-sm uppercase tracking-wider">Haute Restauration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Section: Tonnellerie -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 fade-up">
+                    <p class="text-brass-600 text-sm tracking-[0.2em] uppercase mb-3 font-medium">Notre Héritage</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-8 leading-tight">
+                        Racines en<br><span class="italic text-brass-600">Tonnellerie</span>
+                    </h2>
+                    
+                    <div class="space-y-6 text-stone-600 font-light text-lg leading-relaxed">
+                        <p>
+                            Avant de conquérir l'univers des vérandas d'exception, l'Atelier Josselin Beaumier s'est forgé une réputation 
+                            d'excellence dans la <strong class="text-stone-800 font-medium">tonnellerie de précision</strong>. 
+                            Cette discipline exigeante, requiring millimétré et sens du détail, a imprégné notre ADN artisanal.
+                        </p>
+                        <p>
+                            Chaque stave, chaque cerclage, chaque joint réalisé dans nos ateliers originels nous a appris 
+                            la patience et la maîtrise des matériaux vivants. Le chêne, le cèdre, le châtaignier 
+                            n'ont plus de secrets pour nos menuisiers.
+                        </p>
+                        <p>
+                            Cette heritage se traduit aujourd'hui dans nos créations : des assemblages parfaits, 
+                            des finitions patinées main, et cette capacité unique à dialoguer entre le verre 
+                            et les essences nobles les plus exigeantes.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-3 gap-6 border-t border-stone-200 pt-8">
+                        <div class="text-center">
+                            <p class="font-serif text-3xl text-brass-600 mb-1">15+</p>
+                            <p class="text-stone-500 text-xs uppercase tracking-wider">Années de tonnellerie</p>
+                        </div>
+                        <div class="text-center border-x border-stone-200">
+                            <p class="font-serif text-3xl text-brass-600 mb-1">2000+</p>
+                            <p class="text-stone-500 text-xs uppercase tracking-wider">Barriques façonnées</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-serif text-3xl text-brass-600 mb-1">12</p>
+                            <p class="text-stone-500 text-xs uppercase tracking-wider">Essences maîtrisées</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2 relative fade-up">
+                    <div class="relative z-10 image-hover rounded-sm overflow-hidden shadow-2xl">
+                        <img src="http://static.photos/craft/800x1000/30" alt="Tonnellerie artisanale" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-brass-100 rounded-sm -z-0"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 border-2 border-brass-300 rounded-sm -z-0"></div>
+                    
+                    <div class="absolute bottom-8 left-8 bg-white p-6 shadow-xl rounded-sm max-w-xs hidden md:block">
+                        <i data-lucide="quote" class="w-8 h-8 text-brass-400 mb-3"></i>
+                        <p class="text-stone-700 italic font-light text-sm mb-3">
+                            "La tonnellerie nous a appris l'humilité face au bois. Cette leçon guide encore chacune de nos vérandas."
+                        </p>
+                        <p class="text-stone-900 font-medium text-sm">— Josselin Beaumier</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Grid -->
+    <section class="py-24 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <p class="text-brass-600 text-sm tracking-[0.2em] uppercase mb-3 font-medium">Expertises</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-6">Disciplines d'Exception</h2>
+                <p class="text-stone-600 text-lg font-light">
+                    Au-delà des vérandas, notre atelier cultive plusieurs savoir-faire patrimoniaux 
+                    et contemporains, tous animés par la même quête de perfection.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Menuiserie -->
+                <div class="craft-card bg-white p-8 rounded-sm shadow-lg fade-up">
+                    <div class="w-14 h-14 bg-brass-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="scissors" class="w-7 h-7 text-brass-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-stone-900 mb-3">Menuiserie d'Art</h3>
+                    <p class="text-stone-600 font-light leading-relaxed text-sm mb-4">
+                        Création et restauration d'ouvrages sur mesure : fenêtres, portes, escaliers et mobiliers 
+                        en bois massif. Assemblages tenons-mortaises, finitions au tampon.
+                    </p>
+                    <div class="flex items-center text-brass-600 text-sm font-medium">
+                        <span class="uppercase tracking-wider text-xs">Chêne, Acajou, Teck</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Pergolas -->
+                <div class="craft-card bg-white p-8 rounded-sm shadow-lg fade-up" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-brass-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="sun" class="w-7 h-7 text-brass-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-stone-900 mb-3">Pergolas de Luxe</h3>
+                    <p class="text-stone-600 font-light leading-relaxed text-sm mb-4">
+                        Structures d'ombrière haut de gamme en bois noble et acier Corten. 
+                        Lames orientables motorisées, toiles techniques, éclairages intégrés.
+                    </p>
+                    <div class="flex items-center text-brass-600 text-sm font-medium">
+                        <span class="uppercase tracking-wider text-xs">Sur mesure XXL</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Restauration -->
+                <div class="craft-card bg-white p-8 rounded-sm shadow-lg fade-up" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-brass-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="landmark" class="w-7 h-7 text-brass-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-stone-900 mb-3">Restauration Patrimoniale</h3>
+                    <p class="text-stone-600 font-light leading-relaxed text-sm mb-4">
+                        Rénovation de vérandas historiques, ferronneries d'époque et structures 
+                        métalliques anciennes. Respect des techniques traditionnelles et matériaux d'origine.
+                    </p>
+                    <div class="flex items-center text-brass-600 text-sm font-medium">
+                        <span class="uppercase tracking-wider text-xs">Monuments Historiques</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Ferronnerie -->
+                <div class="craft-card bg-white p-8 rounded-sm shadow-lg fade-up" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-brass-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="anvil" class="w-7 h-7 text-brass-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-stone-900 mb-3">Ferronnerie d'Art</h3>
+                    <p class="text-stone-600 font-light leading-relaxed text-sm mb-4">
+                        Forge et assemblage d'éléments métalliques décoratifs : colonnes torsadées, 
+                        frises, garde-corps et ferrures sur mesure. Patines artisanales.
+                    </p>
+                    <div class="flex items-center text-brass-600 text-sm font-medium">
+                        <span class="uppercase tracking-wider text-xs">Fonte, Acier, Laiton</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Gallery -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 fade-up">
+                <div class="max-w-2xl">
+                    <p class="text-brass-600 text-sm tracking-[0.2em] uppercase mb-3 font-medium">L'Atelier en Action</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-stone-900">Dans les Coulisses</h2>
+                </div>
+                <p class="text-stone-500 mt-4 md:mt-0 max-w-md font-light">
+                    Des gestes millimétrés, des outils transmis de génération en génération, 
+                    et cette passion intacte pour le beau travail bien fait.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer fade-up image-hover">
+                    <div class="aspect-[4/3]">
+                        <img src="http://static.photos/craft/800x600/40" alt="Menuisier au travail" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-300 flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center text-white p-4">
+                            <p class="font-serif text-xl italic">Affûtage des Outils</p>
+                            <p class="text-sm uppercase tracking-wider mt-1">Transmission du geste</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer fade-up image-hover" style="transition-delay: 100ms;">
+                    <div class="aspect-[4/3]">
+                        <img src="http://static.photos/workshop/800x600/41" alt="Atelier bois" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-300 flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center text-white p-4">
+                            <p class="font-serif text-xl italic">Sélection des Bois</p>
+                            <p class="text-sm uppercase tracking-wider mt-1">Chêne de Bourgogne</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer fade-up image-hover" style="transition-delay: 200ms;">
+                    <div class="aspect-[4/3]">
+                        <img src="http://static.photos/indoor/800x600/42" alt="Assemblage traditionnel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-300 flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center text-white p-4">
+                            <p class="font-serif text-xl italic">Assemblage</p>
+                            <p class="text-sm uppercase tracking-wider mt-1">Tenons & Mortaises</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer fade-up image-hover">
+                    <div class="aspect-[16/9]">
+                        <img src="http://static.photos/outdoor/800x450/43" alt="Pergola luxe" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-300 flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center text-white p-4">
+                            <p class="font-serif text-2xl italic">Pergola sur Mesure</p>
+                            <p class="text-sm uppercase tracking-wider mt-1">Bordeaux • 2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer fade-up image-hover" style="transition-delay: 100ms;">
+                    <div class="aspect-[16/9]">
+                        <img src="http://static.photos/craft/800x450/44" alt="Finition patine" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/40 transition-all duration-300 flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-center text-white p-4">
+                            <p class="font-serif text-2xl italic">Finitions au Tampon</p>
+                            <p class="text-sm uppercase tracking-wider mt-1">Patine à l'Ancienne</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-24 bg-stone-50 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <p class="text-brass-600 text-sm tracking-[0.2em] uppercase mb-3 font-medium">Notre Parcours</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-stone-900">35 Ans d'Excellence</h2>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-12 md:mb-24 fade-up">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right md:pr-12 mb-4 md:mb-0">
+                            <h3 class="font-serif text-2xl text-stone-900 mb-2">1987</h3>
+                            <h4 class="text-brass-600 font-medium uppercase tracking-wider text-sm mb-3">Les Débuts</h4>
+                            <p class="text-stone-600 font-light">
+                                Josselin Beaumier fonde l'atelier à Bordeaux, spécialisé dans la tonnellerie 
+                                de précision pour les grands crus du Bordelais et de Bourgogne.
+                            </p>
+                        </div>
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brass-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="md:w-5/12 md:pl-12">
+                            <div class="image-hover rounded-sm overflow-hidden shadow-lg">
+                                <img src="http://static.photos/vintage/400x300/50" alt="Début atelier" class="w-full h-48 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative mb-12 md:mb-24 fade-up">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 md:text-left md:pl-12 mb-4 md:mb-0">
+                            <h3 class="font-serif text-2xl text-stone-900 mb-2">1995</h3>
+                            <h4 class="text-brass-600 font-medium uppercase tracking-wider text-sm mb-3">Expansion Menuiserie</h4>
+                            <p class="text-stone-600 font-light">
+                                L'atelier diversifie son activité vers la menuiserie architecturale de luxe : 
+                                escaliers monumentaux, bibliothèques sur mesure, boiseries d'exception.
+                            </p>
+                        </div>
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brass-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="md:w-5/12 md:pr-12">
+                            <div class="image-hover rounded-sm overflow-hidden shadow-lg">
+                                <img src="http://static.photos/workshop/400x300/51" alt="Expansion menuiserie" class="w-full h-48 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative mb-12 md:mb-24 fade-up">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right md:pr-12 mb-4 md:mb-0">
+                            <h3 class="font-serif text-2xl text-stone-900 mb-2">2003</h3>
+                            <h4 class="text-brass-600 font-medium uppercase tracking-wider text-sm mb-3">Les Vérandas</h4>
+                            <p class="text-stone-600 font-light">
+                                Premier chantier de véranda victorienne sur mesure. Fusion des savoir-faire 
+                                bois et métal pour créer des espaces de vie lumineux d'exception.
+                            </p>
+                        </div>
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brass-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="md:w-5/12 md:pl-12">
+                            <div class="image-hover rounded-sm overflow-hidden shadow-lg">
+                                <img src="http://static.photos/architecture/400x300/52" alt="Première véranda" class="w-full h-48 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative fade-up">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 md:text-left md:pl-12 mb-4 md:mb-0">
+                            <h3 class="font-serif text-2xl text-stone-900 mb-2">Aujourd'hui</h3>
+                            <h4 class="text-brass-600 font-medium uppercase tracking-wider text-sm mb-3">Maître d'Œuvre</h4>
+                            <p class="text-stone-600 font-light">
+                                Reconnaissance nationale pour nos travaux patrimoniaux. L'atelier continue 
+                                de perpétuer l'excellence artisanale avec une équipe de 15 compagnons 
+                                qualifiés.
+                            </p>
+                        </div>
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-stone-900 rounded-full border-4 border-brass-400 shadow-xl z-10"></div>
+                        <div class="md:w-5/12 md:pr-12">
+                            <div class="image-hover rounded-sm overflow-hidden shadow-lg">
+                                <img src="http://static.photos/workshop/400x300/53" alt="Atelier moderne" class="w-full h-48 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Section -->
+    <section class="py-24 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <p class="text-brass-400 text-sm tracking-[0.2em] uppercase mb-3 font-medium">Matériaux Nobles</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Les Essences de l'Excellence</h2>
+                <p class="text-stone-400 text-lg font-light">
+                    Nous travaillons exclusivement des bois sélectionnés pour leur durabilité, 
+                    leur beauté naturelle et leur caractère unique.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group fade-up">
+                    <div class="aspect-square bg-stone-800 rounded-sm overflow-hidden mb-4 image-hover">
+                        <img src="http://static.photos/textures/400x400/60" alt="Chêne" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-2">Chêne Massif</h3>
+                    <p class="text-stone-400 text-sm font-light">Essence reine pour la tonnellerie et la menuiserie d'extérieur. Durabilité exceptionnelle et beau veinage.</p>
+                </div>
+
+                <div class="group fade-up" style="transition-delay: 100ms;">
+                    <div class="aspect-square bg-stone-800 rounded-sm overflow-hidden mb-4 image-hover">
+                        <img src="http://static.photos/textures/400x400/61" alt="Acajou" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-2">Acajou d'Amérique</h3>
+                    <p class="text-stone-400 text-sm font-light">Bois précieux aux tonalités rouges profondes. Résistance aux intempéries et élégance intemporelle.</p>
+                </div>
+
+                <div class="group fade-up" style="transition-delay: 200ms;">
+                    <div class="aspect-square bg-stone-800 rounded-sm overflow-hidden mb-4 image-hover">
+                        <img src="http://static.photos/textures/400x400/62" alt="Cèdre" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-2">Cèdre Rouge</h3>
+                    <p class="text-stone-400 text-sm font-light">Arôme subtil, résine naturelle protectrice. Idéal pour les pergolas et aménagements extérieurs de luxe.</p>
+                </div>
+
+                <div class="group fade-up" style="transition-delay: 300ms;">
+                    <div class="aspect-square bg-stone-800 rounded-sm overflow-hidden mb-4 image-hover">
+                        <img src="http://static.photos/textures/400x400/63" alt="Teck" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-2">Teck Birman</h3>
+                    <p class="text-stone-400 text-sm font-light">L'or des bois. Imputrescible, stable, d'une noblesse inégalée pour les créations les plus exigeantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-brass-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brass-100/50 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 fade-up">
+            <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-6">Précision & Patience</h2>
+            <p class="text-stone-600 text-lg mb-10 font-light max-w-2xl mx-auto">
+                Que vous cherchiez à restaurer une œuvre ancienne ou à créer une pièce unique, 
+                notre atelier met son expertise au service de votre vision.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-brass-600 text-white px-8 py-4 rounded-sm hover:bg-brass-700 transition-all duration-300 text-sm tracking-widest uppercase font-medium shadow-lg">
+                    Discuter de votre projet
+                </a>
+                <a href="realisations.html" class="border-2 border-stone-800 text-stone-800 px-8 py-4 rounded-sm hover:bg-stone-800 hover:text-white transition-all duration-300 text-sm tracking-widest uppercase font-medium">
+                    Voir nos réalisations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-16 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="font-serif text-2xl tracking-wider text-white mb-4 block hover:text-brass-400 transition-colors">
+                        Atelier <span class="italic text-brass-400">Josselin Beaumier</span>
+                    </a>
+                    <p class="text-stone-500 font-light leading-relaxed max-w-md">
+                        Artisans vérandalistes, menuisiers et ferronniers d'art depuis 1987. 
+                        Perpétuation des savoir-faire traditionnels au service de l'architecture contemporaine.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium uppercase tracking-wider text-sm mb-4">Navigation</h4>
+                    <ul class="space-y-2 font-light">
+                        <li><a href="index.html#atelier" class="hover:text-brass-400 transition-colors">L'Atelier</a></li>
+                        <li><a href="realisations.html" class="hover:text-brass-400 transition-colors">Réalisations</a></li>
+                        <li><a href="savoir-faire.html" class="hover:text-brass-400 transition-colors text-brass-400">Savoir-faire</a></li>
+                        <li><a href="index.html#contact" class="hover:text-brass-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2 font-light">
+                        <li>45 Rue des Artisans</li>
+                        <li>33000 Bordeaux</li>
+                        <li class="pt-2">+33 (0)5 56 00 00 00</li>
+                        <li>contact@atelier-beaumier.fr</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-stone-900 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">© 2024 Atelier Josselin Beaumier. Tous droits réservés.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-brass-400 transition-colors">Mentions légales</a>
+                    <a href="#" class="hover:text-brass-400 transition-colors">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
